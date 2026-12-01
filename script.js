@@ -2,6 +2,46 @@
 
 // Do not change code below this line
 // This code will just display the questions to the screen
+const questionsElement = document.getElementById("questions");
+const submitButton = document.getElementById("submit");
+const scoreElement = document.getElementById("score");
+
+let userAnswers = JSON.parse(sessionStorage.getItem("progress")) || [];
+
+// Save selected answers in session storage
+questionsElement.addEventListener("change", (e) => {
+    if (e.target.type === "radio") {
+        const index = Number(e.target.name.split("-")[1]);
+
+        userAnswers[index] = e.target.value;
+
+        sessionStorage.setItem("progress", JSON.stringify(userAnswers));
+    }
+});
+
+// Calculate and save score
+submitButton.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    let score = 0;
+
+    for (let i = 0; i < questions.length; i++) {
+        if (userAnswers[i] === questions[i].answer) {
+            score++;
+        }
+    }
+
+    scoreElement.textContent = `Your score is ${score} out of 5.`;
+
+    localStorage.setItem("score", score);
+});
+
+// Restore previous score after refresh
+const savedScore = localStorage.getItem("score");
+
+if (savedScore !== null) {
+    scoreElement.textContent = `Your score is ${savedScore} out of 5.`;
+}
 const questions = [
   {
     question: "What is the capital of France?",
